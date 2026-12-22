@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My notes</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob: https://www.googleapis.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="PDF reader and handwriting notebook">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png">
@@ -14,7 +14,7 @@
   <aside id="nav"></aside>
   <section id="shelf"><header><button id="navBtn" class="ic" data-i="menu" title="Folders and tags"></button><div id="head"><h1 id="where"></h1><p id="day" hidden></p></div>
     <button id="sortBtn" class="ic" data-i="sort" title="Sort"></button><button id="selectBtn" class="ic" data-i="check" title="Select several"></button>
-    <button id="installBtn" class="btn" hidden>Install</button><button id="libTheme" class="ic" data-i="theme" title="Appearance"></button><button id="newBtn" class="btn main" data-i="plus">New</button></header>
+    <button id="installBtn" class="btn" hidden>Install</button><button id="cloudBtn" class="ic" hidden></button><button id="libTheme" class="ic" data-i="theme" title="Appearance"></button><button id="newBtn" class="btn main" data-i="plus">New</button></header>
     <div id="quick" hidden></div>
     <div id="cont"></div>
     <div id="sheet"><div id="kinds" role="group" aria-label="Show"></div>
