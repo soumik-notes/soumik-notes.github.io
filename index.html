@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My notes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="PDF reader and handwriting notebook">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<script src="boot.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=overlays-content">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="app.css"></head><body>
+<canvas id="scene" aria-hidden="true"></canvas><canvas id="haze" aria-hidden="true"></canvas><div id="gate"></div>
+<main id="library" hidden>
+  <aside id="nav"></aside>
+  <section id="shelf"><header><button id="navBtn" class="ic" data-i="menu" title="Folders and tags"></button><div id="head"><h1 id="where"></h1><p id="day" hidden></p></div>
+    <button id="sortBtn" class="ic" data-i="sort" title="Sort"></button><button id="selectBtn" class="ic" data-i="check" title="Select several"></button>
+    <button id="installBtn" class="btn" hidden>Install</button><button id="libTheme" class="ic" data-i="theme" title="Appearance"></button><button id="newBtn" class="btn main" data-i="plus">New</button></header>
+    <div id="quick" hidden></div>
+    <div id="cont"></div>
+    <div id="sheet"><div id="kinds" role="group" aria-label="Show"></div>
+    <p id="warn" hidden>This browser is not letting the app save, so notes will be lost when you close it.</p><p id="note" hidden></p>
+    <div id="bulk" hidden></div><div id="grid"></div></div></section>
+</main>
+<div id="reader" hidden>
+  <div id="tabs" role="tablist" hidden></div>
+  <header id="bar">
+    <div class="pill lead"><button id="back" class="ic" data-i="back" title="Back to library"></button><button id="side" class="ic" data-i="side" title="Pages and contents"></button>
+    <span id="name"><span id="title"></span><span id="saved" role="status" aria-label="Save status"></span></span></div>
+    <div id="mode" role="group" aria-label="Mode"><button data-m="read" data-i="read">Read</button><button data-m="write" data-i="write">Write</button></div>
+    <div class="pill tail"><button id="mark" class="ic" data-i="bookmark" title="Bookmark this page"></button><button id="find" class="ic" data-i="search" title="Find text (Ctrl+F)"></button><button id="theme" class="ic" data-i="theme" title="Appearance"></button><button id="moreBtn" class="ic" data-i="more" title="More"></button></div>
+  </header>
+  <div id="work"><div id="tools" role="toolbar" aria-label="Writing tools"></div>
+  <div id="body"><aside id="panel" hidden><div class="seg tabs"><button data-p="pages">Pages</button><button data-p="contents">Contents</button><button data-p="marks" title="Bookmarks">Marks</button></div><div id="thumbs"></div><div id="outline" hidden></div></aside><div id="views"><div id="cutter" title="Drag to resize"></div><div id="penbox" hidden></div>
+    <div id="pill"><button id="backTo" class="btn" hidden>Back</button><label id="pg"><input id="pageNo" inputmode="numeric" aria-label="Page number"><span>/ <span id="pageCount"></span></span></label><span id="zoomBox"><button id="zout" class="ic" data-i="minus" title="Zoom out"></button><button id="zval" title="Fit width"></button><button id="zin" class="ic" data-i="plus" title="Zoom in"></button></span></div></div></div></div>
+  <form id="findBox" hidden><input id="q" type="search" placeholder="Find in document" aria-label="Find in document" autocomplete="off"><span id="count"></span><button type="button" id="prev" class="ic" data-i="up" title="Previous"></button><button type="submit" class="ic" data-i="dn" title="Next"></button><button type="button" id="closeFind" class="ic" data-i="x" title="Close"></button></form>
+  <div id="selBar" hidden></div><button id="unfocus" class="ic" data-i="x" title="Leave focus mode"></button>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="pic" accept="image/*" hidden><div id="pop" hidden></div><div id="radial" hidden></div><div id="menu" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script type="module" src="main.js"></script></body></html>
