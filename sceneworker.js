@@ -1,0 +1,1 @@
+import{b as a}from"./chunk-NP4BYSLZ.js";import"./chunk-OOJM4CTU.js";var s=Promise.resolve();onmessage=r=>{let{id:t,look:i,w:c,h:m}=r.data;s=s.then(async()=>{try{let e=await a(i,c,m,!0),n=await e.convertToBlob({type:"image/webp",quality:.95}),o=e.transferToImageBitmap();postMessage({id:t,pic:o,blob:n},[o])}catch(e){postMessage({id:t,error:String(e.message||e)})}})};
